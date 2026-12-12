@@ -44,7 +44,17 @@ Rather than relying purely on black-box navigation packages, the core algorithms
 * **Standard ROS Packages:** `std_msgs`, `geometry_msgs`, `nav_msgs`, `sensor_msgs`, `tf`, `tf2`, `tf2_ros`, `tf2_geometry_msgs`
 * **C++ Dependencies:** `Eigen3`
 * **Python Dependencies:** `tkinter` (`python3-tk`)
-* **Hardware Platform:** Differential-drive mobile rover (`34 cm` wheelbase, `20.1 cm` wheel circumference, quadrature encoders, IMU, and 5-sensor ultrasonic array) + Gazebo simulation environment.
+## Hardware Overview
+
+LunarNav runs on an **Arduino Mega 2560** wired to an onboard **ROS PC**, using the following core hardware for navigation, motion, and obstacle avoidance:
+
+| Component | Qty | Summary |
+| :--- | :--- | :--- |
+| **Wheel Encoders (DC Gear Motors)** | 2 | 12V, 178 RPM rear drive motors with quadrature encoders (616 counts/rev, 20.1 cm wheel circumference) for odometry. |
+| **IMU (MPU-6050)** | 1 | 3-axis accelerometer and gyroscope over I2C tracking yaw and acceleration, fused with encoder data in a Kalman filter. |
+| **Ultrasonic Sensors** | 5 | Short-range distance sensors (front, front-left, front-right, left, right) detecting obstacles within 19 cm. |
+| **Drive & Motor Control** | — | Four additional **TT gear motors** for 6-wheel traction, driven alongside the rear motors via **L298N H-bridge motor drivers. |
+
 
 ---
 
