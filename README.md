@@ -54,7 +54,8 @@ Rather than relying purely on black-box navigation packages, the core algorithms
 
    ```bash
    cd ~/catkin_ws/src
-   git clone <your-gitlab-repo-url>
+   git clone https://github.com/Ishan-Ghai23/Final_year_Project.git
+
    ```
 
 2. **Compile the package:**
