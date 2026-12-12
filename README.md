@@ -57,7 +57,11 @@ LunarNav runs on an **Arduino Mega 2560** wired to an onboard **ROS PC**, using 
 
 
 ---
+ Demo Video
 
+[![LunarNav Real-World Demo — Linear Kalman Filter & Stanley Controller](https://img.youtube.com/vi/kvEUppJtgTY/maxresdefault.jpg)](https://youtu.be/kvEUppJtgTY?si=7tWq4ytGUOKKXw0F)
+
+*Click the image above to watch the real-world hardware test running the Linear Kalman Filter for pose estimation and the Stanley Controller for path tracking.*
 ## Installation & Build
 
 1. **Clone into your Catkin workspace:**
