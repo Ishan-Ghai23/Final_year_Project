@@ -1,0 +1,10 @@
+robot_arm:
+  cy1_j1_position_controller:
+    type: effort_controllers/JointPositionController
+    joint: cy1_j1
+    pid: {p: 100.0, i: 0.01, d: 10.0}
+
+  cy2_j2_position_controller:
+    type: effort_controllers/JointPositionController
+    joint: cy2_j2
+    pid: {p: 80.0, i: 0.01, d: 8.0}

@@ -1,0 +1,17 @@
+<launch>
+  <!-- Launch Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch"/>
+
+  <!-- Set use_sim_time to true -->
+  <param name="use_sim_time" value="true" />
+
+  <!-- Load controllers -->
+  <rosparam file="$(find beginner_tutorials)/config/controllers.yaml" command="load" />
+
+  <!-- Start the controller manager -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+        output="screen"
+        args="left_front_wheel_controller right_front_wheel_controller
+              wheel_left_joint_controller wheel_right_joint_controller" />
+
+</launch>

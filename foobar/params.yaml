@@ -1,0 +1,18 @@
+rosdistro: 'noetic
+
+  '
+roslaunch:
+  uris:
+    host_atl_fa01071_11__41087: http://ATL-FA01071-11:41087/
+rosversion: '1.15.15
+
+  '
+run_id: 03bd84b0-f8d4-11ef-9b60-a3ec3301fbfc
+shanmobile:
+  background_b: 255
+  background_g: 86
+  background_r: 69
+turtlesim:
+  background_b: 255
+  background_g: 89
+  background_r: 73

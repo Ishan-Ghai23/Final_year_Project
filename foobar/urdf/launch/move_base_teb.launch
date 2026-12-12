@@ -1,0 +1,16 @@
+<launch>
+  <!-- Use teb_local_planner as the base local planner -->
+  <param name="base_local_planner" value="teb_local_planner/TebLocalPlannerROS" />
+
+  <!-- Set controller frequency -->
+  <param name="controller_frequency" value="10.0" />
+
+  <!-- Launch the TurtleBot3 bringup -->
+  <include file="$(find turtlebot3_bringup)/launch/turtlebot3_robot.launch" />
+
+  <!-- Launch move_base node -->
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+    <rosparam file="$(find your_package_name)/config/base_local_planner_params.yaml" command="load" />
+    <rosparam file="$(find your_package_name)/config/costmap_common_params.yaml" command="load" />
+  </node>
+</launch>

@@ -1,0 +1,18 @@
+<launch>
+  <param name="robot_description" textfile="$(find beginner_tutorials)/urdf/mini_arm.urdf" />
+
+ <node pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" name="joint_state_publisher"/>
+
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find beginner_tutorials)/rviz/path_display.rviz" />
+
+  <param name="use_sim_time" value="false" />
+   <!-- Launch Gazebo with an empty world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch" />
+
+  <!-- Spawn the robot into Gazebo -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+        args="-param robot_description -urdf -model mini_arm -x 0 -y 0 -z 0.1" />
+</launch>

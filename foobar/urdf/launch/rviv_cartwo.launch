@@ -1,0 +1,15 @@
+<launch>
+   <!-- Load the robot_description parameter from the URDF file -->
+   <param name="robot_description" textfile="$(find beginner_tutorials)/urdf/new_car_two.urdf" />
+
+   <!-- Start the Joint State Publisher for controlling joints -->
+   <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" output="screen"/>
+
+   <!-- Robot State Publisher to publish TF transforms -->
+   <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" >
+      <param name="use_sim_time" value="true"/>
+   </node>
+
+   <!-- Launch RViz with the correct config file to visualize the robot -->
+   <node name="rviz" pkg="rviz" type="rviz" args="-d $(find beginner_tutorials)/config/display.rviz" />
+</launch>

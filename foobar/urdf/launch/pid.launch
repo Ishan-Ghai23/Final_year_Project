@@ -1,0 +1,8 @@
+<launch>
+  <node name="pure_node4" pkg="beginner_tutorials" type="new_pure4" output="screen">
+
+    <rosparam file="$(find beginner_tutorials)/config/pid.yaml" command="load" />
+
+    <param name="(~file_name" value="$(find beginner_tutorials)/files/newtest707.txt"/>
+  </node>
+</launch>

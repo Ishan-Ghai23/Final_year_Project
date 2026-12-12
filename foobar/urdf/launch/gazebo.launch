@@ -1,0 +1,30 @@
+<launch>
+  <!-- Load your URDF to the parameter server -->
+  <!--<arg name="world_file" default="$(find beginner_tutorials)/worlds/first.sdf" />-->
+  <!--<node name="delete_car" pkg="gazebo_ros" type="delete_model" args="-model car" required="false" />-->
+
+  <param name="robot_description" textfile="$(find beginner_tutorials)/urdf/new_car.urdf"/>
+
+  <!-- Start Gazebo with your custom world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <!--<arg name="world_name" value="$(arg world_file)" />-->
+     <!--<arg name="gui" value="false"/> -->
+  </include>
+
+  <!-- Spawn the robot inside Gazebo -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+        args="-param robot_description -urdf -model car"
+        output="screen"/>
+
+  <!-- Publish joint states -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+
+  <!-- Robot state publisher (handles TF) -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+  <!-- RViz with a pre-configured display -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find beginner_tutorials)/rviz/path_display.rviz" />
+
+  <!-- Optional: use simulation time -->
+  <param name="use_sim_time" value="true"/>
+</launch>

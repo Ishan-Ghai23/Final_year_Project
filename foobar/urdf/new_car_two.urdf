@@ -1,0 +1,91 @@
+<?xml version = "1.0"?>
+<robot name ="new_car_one">
+
+     <material name="grey">
+    <color rgba="0.7 0.7 0.7 1"/>
+    </material>
+
+    <material name="blue">
+        <color rgba="0 0 1 1"/>
+    </material>
+
+    <material name="white">
+        <color rgba="1 1 1 1"/>
+    </material>
+
+<link name = "base_link">
+<visual>
+    <geometry>
+        <box size = "1.0 0.5 0.1"/>
+    </geometry>
+    <origin xyz = "0.0 0.0 0.5" rpy="0.0 0.0 0.0"/>
+    <material name = "grey"/>
+</visual>
+</link>
+
+<link name = "steer">
+    <visual>
+        <geometry>
+            <cylinder radius = "0.08" length = "0.28" />
+        </geometry>
+        <origin xyz = "0.2 0 0.4" rpy = "0 0 0"/>
+        <material name = "grey" />
+    </visual>
+</link>
+
+<link name = "front_control">
+    <visual>
+        <geometry>
+            <cylinder radius = "0.08" length = "0.8" />
+        </geometry>
+        <origin xyz = "0.2 0 0.2" rpy = "1.57 0 0"/>
+        <material name = "grey" />
+    </visual>
+</link>
+
+<link name = "flw"> <!--front left wheel-->
+    <visual>
+        <geometry>
+            <cylinder radius = "0.2" length = "0.05" />
+        </geometry>
+        <origin xyz = "0.2 0.4 0.2" rpy = "1.57 0 0"/>
+        <material name = "grey" />
+    </visual>
+</link>
+<link name = "frw"> <!--front right wheel-->
+    <visual>
+        <geometry>
+            <cylinder radius = "0.2" length = "0.05" />
+        </geometry>
+        <origin xyz = "0.2 -0.4 0.2" rpy = "1.57 0 0"/>
+        <material name = "grey" />
+    </visual>
+</link>
+<joint name="base_steer" type="revolute">
+  <parent link="base_link"/>
+  <child link="steer"/>
+  <origin xyz="0.2 0 0.4" rpy="0 0 0"/>
+  <limit effort="10" velocity="1.0" lower="-0.5" upper="0.5"/>
+</joint>
+
+<joint name="steer_front" type="fixed">
+  <parent link="steer"/>
+  <child link="front_control"/>
+  <origin xyz="0 0 -0.2" rpy="0 0 0"/> <!-- because front_control is 0.2 below steer -->
+</joint>
+
+<joint name="front_left" type="continuous">
+  <parent link="front_control"/>
+  <child link="flw"/>
+  <origin xyz="0 0.4 0" rpy="0 0 0"/> <!-- offset in Y -->
+</joint>
+
+<joint name="front_right" type="continuous">
+  <parent link="front_control"/>
+  <child link="frw"/>
+  <origin xyz="0 -0.4 0" rpy="0 0 0"/> <!-- opposite side -->
+</joint>
+
+
+
+</robot>

@@ -1,0 +1,248 @@
+<?xml version="1.0"?>
+<robot name="mini_arm" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- Base link -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.4 0.4 0.2"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.4 0.4 0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- Vertical cylinder -->
+  <link name="cy1">
+    <visual>
+      <origin xyz="0 0 0.4" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.8"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.4" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.8"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <origin xyz="0 0 0.4" rpy="0 0 0"/>
+      <inertia ixx="0.005" iyy="0.005" izz="0.005" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- Horizontal motor link -->
+  <link name="motor1">
+    <visual>
+      <origin xyz="0 0 0.0" rpy="1.57 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.2"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0" rpy="1.57 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.4"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.002" iyy="0.002" izz="0.002" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- Arm link -->
+  <link name="arm">
+  <visual>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>  <!-- Half of arm length (0.7) -->
+    <geometry>
+      <box size="0.7 0.1 0.1"/>
+    </geometry>
+  </visual>
+  <collision>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>  <!-- Match visual -->
+    <geometry>
+      <box size="0.7 0.1 0.1"/>
+    </geometry>
+  </collision>
+  <inertial>
+    <mass value="1.0"/>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/> <!-- Match geometry -->
+    <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/>
+  </inertial>
+</link>
+
+ <link name="motor2">
+    <visual>
+      <origin xyz="0 0 0.0" rpy="1.57 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.2"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0" rpy="1.57 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.4"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.002" iyy="0.002" izz="0.002" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+ <link name="arm2">
+  <visual>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>  <!-- Half of arm length (0.7) -->
+    <geometry>
+      <box size="0.7 0.1 0.1"/>
+    </geometry>
+  </visual>
+  <collision>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>  <!-- Match visual -->
+    <geometry>
+      <box size="0.7 0.1 0.1"/>
+    </geometry>
+  </collision>
+  <inertial>
+    <mass value="1.0"/>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/> <!-- Match geometry -->
+    <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/>
+  </inertial>
+</link>
+<link name="palm">
+  <visual>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>  <!-- Half of arm length (0.7) -->
+    <geometry>
+      <box size="0.05 0.4 0.2"/>
+    </geometry>
+  </visual>
+  <collision>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>  <!-- Match visual -->
+    <geometry>
+      <box size="0.7 0.1 0.1"/>
+    </geometry>
+  </collision>
+  <inertial>
+    <mass value="1.0"/>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/> <!-- Match geometry -->
+    <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/>
+  </inertial>
+</link>
+ 
+<link name="cy2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.005" iyy="0.005" izz="0.005" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+</link>
+
+<link name="grip1">
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.15 0.05 0.2"/>
+    </geometry>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.15 0.05 0.2"/>
+    </geometry>
+  </collision>
+  <inertial>
+    <mass value="0.2"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
+  </inertial>
+</link>
+
+
+  <!-- Fixed joint between base and vertical cylinder -->
+  <joint name="base_link_to_cy1" type="fixed">
+    <parent link="base_link"/>
+    <child link="cy1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Revolute joint between cy1 and motor -->
+  <!-- Fixed joint between cy1 and motor -->
+<joint name="cy1_to_motor1" type="fixed">
+  <parent link="cy1"/>
+  <child link="motor1"/>
+  <origin xyz="0 0 0.8" rpy="0 0 0"/>
+</joint>
+
+<!-- Revolute joint between motor1 and arm -->
+<joint name="motor1_to_arm" type="revolute">
+  <parent link="motor1"/>
+  <child link="arm"/>
+  <origin xyz="0.1 0 0" rpy="0 0 0"/> <!-- Adjusted -->
+  <axis xyz="0 1 0"/>
+  <limit effort="1.0" velocity="1.0" lower="-1.57" upper="1.57"/>
+  <dynamics damping="0.1" friction="0.1"/>
+</joint>
+<joint name="arm_to_motor2" type="fixed">
+  <parent link="arm"/>
+  <child link="motor2"/>
+  <origin xyz="0.7 0 0" rpy="0 0 0"/>
+</joint>
+
+<joint name="motor2_to_arm2" type="revolute">
+  <parent link="motor2"/>
+  <child link="arm2"/>
+  <origin xyz="0.08 0 0" rpy="0 0 0"/> <!-- Adjusted -->
+  <axis xyz="0 1 0"/>
+  <limit effort="1.0" velocity="1.0" lower="-1.57" upper="1.57"/>
+  <dynamics damping="0.1" friction="0.1"/>
+</joint>
+<joint name="amr2_palm" type="fixed">
+  <parent link="arm2"/>
+  <child link="palm"/>
+  <origin xyz="0.34 0 0" rpy="0 0 0"/> 
+</joint>
+
+
+<joint name="palm_cy2" type="fixed">
+  <parent link="palm"/>
+  <child link="cy2"/>
+  <origin xyz="0.34 -0.2 0" rpy="0 0 0"/>  <!-- Adjust as needed -->
+</joint>
+<joint name="cy2_grip1" type="revolute">
+  <parent link="cy2"/>
+  <child link="grip1"/>
+   <origin xyz="0.05 0 0" rpy="0 0 0"/> 
+   <axis xyz="0 0 1"/>
+  <limit effort="1.0" velocity="1.0" lower="-1.57" upper="1.57"/>
+  <dynamics damping="0.1" friction="0.1"/>
+</joint>
+
+
+</robot>

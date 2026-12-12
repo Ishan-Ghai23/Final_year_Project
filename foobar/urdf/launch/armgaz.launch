@@ -1,0 +1,18 @@
+<launch>
+  <!-- Load the URDF to ROS Parameter Server -->
+  <param name="robot_description" command="cat $(find beginner_tutorials)/urdf/gaz_arm.urdf"/>
+
+  <!-- Spawn the Robot Model in Gazebo -->
+  <node name="spawn_robot" pkg="gazebo_ros" type="spawn_model" args="-urdf -param robot_description -model robot_arm"/>
+
+  <!-- Launch Gazebo with an Empty World -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch"/>
+
+  <!-- Load the controller configurations from the YAML file -->
+  <rosparam file="$(find beginner_tutorials)/config/robot_arm_controllers.yaml" command="load" ns="robot_arm"/>
+
+  <!-- Spawn the controllers -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner"
+        ns="robot_arm"
+        args="cy1_j1_position_controller cy2_j2_position_controller"/>
+</launch>

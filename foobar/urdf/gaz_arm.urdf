@@ -1,0 +1,328 @@
+<?xml version = "1.0"?>
+<robot name = "robot_arm">
+
+  <material name ="grey">
+    <color rgba = "0.7 0.7 0.7 1"/>
+  </material>
+
+  <!-- Base link -->
+  <link name = "base_link">
+    <visual>
+      <geometry>
+        <box size = "0.4 0.4 0.1"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size = "0.4 0.4 0.1"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Cy1 link -->
+  <link name = "cy1">
+    <visual>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.5"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.3" rpy="0.0 0.0 0.0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.5"/>
+      </geometry>
+      <origin xyz="0.0 0.0 0.3" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- J1 link -->
+  <link name ="j1">
+    <visual>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.4"/>
+      </geometry>
+      <origin xyz="0 0.1 0.5" rpy="1.57 0 0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.4"/>
+      </geometry>
+      <origin xyz="0 0.1 0.5" rpy="1.57 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.4"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Cy2 link -->
+  <link name = "cy2">
+    <visual>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.5"/>
+      </geometry>
+      <origin xyz="0.0 0.2 0.7" rpy="0.0 0.0 0.0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.5"/>
+      </geometry>
+      <origin xyz="0.0 0.2 0.7" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- J2 link -->
+  <link name ="j2">
+    <visual>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.4"/>
+      </geometry>
+      <origin xyz="0 0.1 0.9" rpy="1.57 0 0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.4"/>
+      </geometry>
+      <origin xyz="0 0.1 0.9" rpy="1.57 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.4"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Cy3 link -->
+  <link name = "cy3">
+    <visual>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.5"/>
+      </geometry>
+      <origin xyz="0.0 -0.1 1.05" rpy="0.0 0.0 0.0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius = "0.1" length = "0.5"/>
+      </geometry>
+      <origin xyz="0.0 -0.1 1.05" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Hand1 link -->
+  <link name = "hand1">
+    <visual>
+      <geometry>
+        <box size = "0.6 0.3 0.1"/>
+      </geometry>
+      <origin xyz="0.0 -0.1 1.3" rpy="0.0 0.0 0.0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size = "0.6 0.3 0.1"/>
+      </geometry>
+      <origin xyz="0.0 -0.1 1.3" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Part1 link -->
+  <link name = "part1">
+    <visual>
+      <geometry>
+        <box size = "0.1 0.1 0.3"/>
+      </geometry>
+      <origin xyz="-0.2 -0.1 1.4" rpy="0.0 0.0 0.0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size = "0.1 0.1 0.3"/>
+      </geometry>
+      <origin xyz="-0.2 -0.1 1.4" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Part2 link -->
+  <link name = "part2">
+    <visual>
+      <geometry>
+        <box size = "0.1 0.1 0.3"/>
+      </geometry>
+      <origin xyz="0.2 -0.1 1.4" rpy="0.0 0.0 0.0"/>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size = "0.1 0.1 0.3"/>
+      </geometry>
+      <origin xyz="0.2 -0.1 1.4" rpy="0.0 0.0 0.0"/>
+    </collision>
+    <inertial>
+      <mass value="0.2"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0"
+               iyy="0.01" iyz="0.0"
+               izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Joints -->
+  <joint name = "base_joint" type="continuous">
+    <parent link = "base_link"/>
+    <child link = "cy1"/>
+    <origin xyz="0 0 0" rpy = "0 0 0"/>
+    <axis xyz ="0 1 0"/>
+  </joint>
+
+  <joint name ="cy1_j1" type="revolute">
+    <parent link = "cy1"/>
+    <child link = "j1"/>
+    <origin xyz = "0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100.0" velocity="1.0" lower="-1.57" upper="1.57"/>
+  </joint>
+
+  <joint name ="j1_cy2" type="fixed">
+    <parent link = "j1"/>
+    <child link = "cy2"/>
+    <origin xyz = "0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name ="cy2_j2" type="revolute">
+    <parent link = "cy2"/>
+    <child link = "j2"/>
+    <origin xyz = "0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100.0" velocity="1.0" lower="-1.57" upper="1.57"/>
+  </joint>
+
+  <joint name ="j2_cy3" type="fixed">
+    <parent link = "j2"/>
+    <child link = "cy3"/>
+    <origin xyz = "0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name ="cy3_hand1" type="fixed">
+    <parent link = "cy3"/>
+    <child link = "hand1"/>
+    <origin xyz = "0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name ="hand1_part1" type="fixed">
+    <parent link = "hand1"/>
+    <child link = "part1"/>
+    <origin xyz = "0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name ="hand1_part2" type="fixed">
+    <parent link = "hand1"/>
+    <child link = "part2"/>
+    <origin xyz = "0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+
+    <!-- Load the robot state publisher plugin (gazebo_ros_control) -->
+    <gazebo>
+  <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+    <robotNamespace>/robot_arm</robotNamespace>
+  </plugin>
+
+  <plugin name="cy1_j1_position_controller" filename="libgazebo_ros_control.so">
+    <robotNamespace>/robot_arm</robotNamespace>
+    <controllerType>position_controllers/JointPositionController</controllerType>
+    <joint>cy1_j1</joint>
+  </plugin>
+
+  <plugin name="cy2_j2_position_controller" filename="libgazebo_ros_control.so">
+    <robotNamespace>/robot_arm</robotNamespace>
+    <controllerType>position_controllers/JointPositionController</controllerType>
+    <joint>cy2_j2</joint>
+  </plugin>
+</gazebo>
+<!-- Transmission for cy1_j1 -->
+<transmission name="cy1_j1_trans">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="cy1_j1">
+    <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+
+  </joint>
+  <actuator name="cy1_j1_motor">
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<!-- Transmission for cy2_j2 -->
+<transmission name="cy2_j2_trans">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="cy2_j2">
+    <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+
+  </joint>
+  <actuator name="cy2_j2_motor">
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+
+
+</robot>

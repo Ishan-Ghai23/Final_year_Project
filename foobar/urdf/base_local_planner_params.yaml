@@ -1,0 +1,19 @@
+TebLocalPlannerROS:
+  odom_topic: odom
+  map_frame: /map
+  max_vel_x: 0.22
+  max_vel_theta: 2.84
+  acc_lim_x: 0.2
+  acc_lim_theta: 2.0
+  min_turning_radius: 0.0
+  footprint_model:
+    type: "polygon"
+    vertices: [[0.3, -0.15], [0.3, 0.15], [-0.3, 0.15], [-0.3, -0.15]]
+  xy_goal_tolerance: 0.2
+  yaw_goal_tolerance: 0.1
+  optimization_activate: True
+  weight_max_vel_x: 2
+  weight_max_vel_theta: 1
+  weight_kinematics_nh: 1000
+  weight_kinematics_forward_drive: 1
+  weight_obstacle: 50
