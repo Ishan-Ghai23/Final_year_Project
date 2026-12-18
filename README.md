@@ -42,7 +42,7 @@ Rather than relying purely on black-box navigation packages, the core algorithms
 
 * **Middleware:** ROS 1 (`roscpp`, `rospy`)
 * **Standard ROS Packages:** `std_msgs`, `geometry_msgs`, `nav_msgs`, `sensor_msgs`, `tf`, `tf2`, `tf2_ros`, `tf2_geometry_msgs`
-* **C++ Dependencies:** `Eigen3`
+* **C++ Dependencies
 * **Python Dependencies:** `tkinter` (`python3-tk`)
 ## Hardware Overview
 
